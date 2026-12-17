@@ -19,7 +19,7 @@ contract and released to the driver only when the journey is completed.
 ```
 contracts/     UrbanMoveTaxi.sol      – smart contract (Question 2)
 scripts/       start_ganache.sh       – starts the local blockchain
-               (Python interaction script – to be added)
+               interact.py            – Python (web3.py) script: deploy + all scenarios
 screenshots/   execution evidence for every output (success + error cases)
 docs/          poster, diagram (Question 3), references
 ```
@@ -37,8 +37,16 @@ Requested ──► Accepted ──► Started ──► Completed ──► Pai
 1. Start Ganache: `./scripts/start_ganache.sh` (or the Ganache desktop app).
 2. In MetaMask, add the network `http://127.0.0.1:8545` (Chain ID 1337) and import
    3 Ganache accounts: **Owner (UrbanMove)**, **Driver**, **Passenger**.
-3. Open `contracts/UrbanMoveTaxi.sol` in Remix, compile with 0.8.20+.
+3. Open `contracts/UrbanMoveTaxi.sol` in Remix, compile with **0.8.20** and, under
+   *Advanced Configurations*, set **EVM version = paris** (Ganache does not support newer opcodes).
 4. Deploy tab → Environment: *Injected Provider – MetaMask* → deploy from the Owner account.
+
+## How to run (Python + Ganache, automated)
+```bash
+./scripts/start_ganache.sh          # terminal 1
+pip install -r requirements.txt     # terminal 2
+python scripts/interact.py          # compiles, deploys and runs every scenario
+```
 
 ## Test scenarios (one screenshot each)
 | # | Scenario | Account | Expected |
@@ -62,4 +70,8 @@ Requested ──► Accepted ──► Started ──► Completed ──► Pai
 | 17 | `getRide(99)` | any | ❌ "Ride does not exist" |
 
 ## References
-_Harvard style – to be added._
+Finck, M. (2019) *Blockchain and the General Data Protection Regulation: Can distributed ledgers be squared with European data protection law?* Brussels: European Parliamentary Research Service (EPRS), PE 634.445.
+
+Szabo, N. (1997) 'Formalizing and Securing Relationships on Public Networks', *First Monday*, 2(9). doi:10.5210/fm.v2i9.548.
+
+Zheng, Z., Xie, S., Dai, H., Chen, X. and Wang, H. (2017) 'An Overview of Blockchain Technology: Architecture, Consensus, and Future Trends', *2017 IEEE International Congress on Big Data*. Honolulu, 25–30 June. IEEE, pp. 557–564. doi:10.1109/BigDataCongress.2017.85.
